@@ -5,24 +5,32 @@ struct MenuBarView: View {
     let onQuit: () -> Void
 
     var body: some View {
-        ZStack {
-            LiquidGlassBackground(cornerRadius: 18, tint: Color.accentColor)
+        VStack(spacing: 12) {
+            headerBar
 
-            VStack(spacing: 12) {
-                headerBar
+            Picker("", selection: $manager.metricModeRaw) {
+                ForEach(DisplayMetricMode.allCases, id: \.rawValue) { mode in
+                    Text(mode.title).tag(mode.rawValue)
+                }
+            }
+            .pickerStyle(.segmented)
+            .labelsHidden()
+            .onChange(of: manager.metricModeRaw) { _, _ in
+                manager.syncToWidget()
+            }
 
-                Picker("", selection: $manager.metricModeRaw) {
-                    ForEach(DisplayMetricMode.allCases, id: \.rawValue) { mode in
-                        Text(mode.title).tag(mode.rawValue)
+            if manager.orderedSnapshots.count <= 3 {
+                VStack(spacing: 9) {
+                    ForEach(manager.orderedSnapshots) { snapshot in
+                        ProviderCardView(
+                            snapshot: snapshot,
+                            metricMode: manager.metricMode,
+                            now: manager.now
+                        )
                     }
                 }
-                .pickerStyle(.segmented)
-                .labelsHidden()
-                .onChange(of: manager.metricModeRaw) { _, _ in
-                    manager.syncToWidget()
-                }
-
-                ScrollView(.vertical, showsIndicators: false) {
+            } else {
+                ScrollView(.vertical, showsIndicators: true) {
                     VStack(spacing: 9) {
                         ForEach(manager.orderedSnapshots) { snapshot in
                             ProviderCardView(
@@ -34,16 +42,16 @@ struct MenuBarView: View {
                     }
                     .padding(.vertical, 1)
                 }
-                .frame(maxHeight: 450)
-
-                Divider()
-                    .opacity(0.35)
-
-                footerControls
+                .frame(height: 440)
             }
-            .padding(14)
+
+            Divider()
+                .opacity(0.35)
+
+            footerControls
         }
-        .frame(width: 356)
+        .padding(14)
+        .frame(width: 344)
     }
 
     private var headerBar: some View {
@@ -53,8 +61,8 @@ struct MenuBarView: View {
                     .fill(
                         LinearGradient(
                             colors: [
-                                Color(red: 0.10, green: 0.72, blue: 0.56).opacity(0.30),
-                                Color(red: 0.35, green: 0.52, blue: 0.98).opacity(0.30)
+                                Color(red: 0.10, green: 0.72, blue: 0.56).opacity(0.32),
+                                Color(red: 0.35, green: 0.52, blue: 0.98).opacity(0.32)
                             ],
                             startPoint: .topLeading,
                             endPoint: .bottomTrailing
@@ -88,10 +96,10 @@ struct MenuBarView: View {
                             .font(.system(size: 12.5, weight: .semibold))
                     }
                 }
-                .frame(width: 26, height: 26)
-                .background(Color.white.opacity(0.10), in: Circle())
+                .frame(width: 28, height: 28)
+                .background(Color.primary.opacity(0.08), in: Circle())
             }
-            .buttonStyle(.borderless)
+            .buttonStyle(.plain)
             .disabled(manager.isRefreshing)
             .help("بروزرسانی الان")
         }

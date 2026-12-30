@@ -81,66 +81,38 @@ struct LiquidGlassBackground: View {
 }
 
 struct LiquidGlassCardModifier: ViewModifier {
-    var cornerRadius: CGFloat = 15
+    var cornerRadius: CGFloat = 14
     var accent: Color = .white
 
     func body(content: Content) -> some View {
         let shape = RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
-        if #available(macOS 26.0, *) {
-            content
-                .background(
-                    shape.fill(
-                        LinearGradient(
-                            colors: [accent.opacity(0.09), Color.white.opacity(0.03)],
-                            startPoint: .topLeading,
-                            endPoint: .bottomTrailing
-                        )
+        content
+            .background(
+                shape.fill(
+                    LinearGradient(
+                        colors: [
+                            accent.opacity(0.08),
+                            Color.primary.opacity(0.04)
+                        ],
+                        startPoint: .topLeading,
+                        endPoint: .bottomTrailing
                     )
                 )
-                .glassEffect(.regular.interactive(), in: shape)
-                .overlay(
-                    shape.strokeBorder(
-                        LinearGradient(
-                            colors: [
-                                Color.white.opacity(0.36),
-                                Color.white.opacity(0.07),
-                                accent.opacity(0.22)
-                            ],
-                            startPoint: .topLeading,
-                            endPoint: .bottomTrailing
-                        ),
-                        lineWidth: 0.75
-                    )
+            )
+            .overlay(
+                shape.strokeBorder(
+                    LinearGradient(
+                        colors: [
+                            Color.white.opacity(0.24),
+                            Color.white.opacity(0.05),
+                            accent.opacity(0.18)
+                        ],
+                        startPoint: .topLeading,
+                        endPoint: .bottomTrailing
+                    ),
+                    lineWidth: 0.75
                 )
-        } else {
-            content
-                .background(
-                    shape.fill(.ultraThinMaterial)
-                        .overlay(
-                            shape.fill(
-                                LinearGradient(
-                                    colors: [accent.opacity(0.10), Color.white.opacity(0.04)],
-                                    startPoint: .topLeading,
-                                    endPoint: .bottomTrailing
-                                )
-                            )
-                        )
-                )
-                .overlay(
-                    shape.strokeBorder(
-                        LinearGradient(
-                            colors: [
-                                Color.white.opacity(0.28),
-                                Color.white.opacity(0.06),
-                                accent.opacity(0.18)
-                            ],
-                            startPoint: .topLeading,
-                            endPoint: .bottomTrailing
-                        ),
-                        lineWidth: 0.8
-                    )
-                )
-        }
+            )
     }
 }
 

@@ -34,7 +34,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         popover = NSPopover()
         popover.behavior = .transient
         popover.animates = true
-        popover.contentViewController = NSHostingController(
+
+        let hosting = NSHostingController(
             rootView: MenuBarView(
                 manager: manager,
                 onQuit: {
@@ -42,6 +43,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                 }
             )
         )
+        hosting.sizingOptions = .preferredContentSize
+        popover.contentViewController = hosting
     }
 
     private func bindUpdates() {
