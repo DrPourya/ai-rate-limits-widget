@@ -13,10 +13,12 @@
 		32278F6977C309C7565A3840 /* DesignSystem.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3B1A140DB66DB4D236AA3CD /* DesignSystem.swift */; };
 		360C8CCA319EEF20BC6C5B08 /* SharedQuotaStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF8B35610C2AA165C22C0F8A /* SharedQuotaStore.swift */; };
 		418C2757123F088A76E5A389 /* GeminiCLIProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8DC21D153C43E60B2F701557 /* GeminiCLIProvider.swift */; };
+		4491BBC7AF504C5BB75A1962 /* Localization.swift in Sources */ = {isa = PBXBuildFile; fileRef = B302B4DBFBFF6D97375B7029 /* Localization.swift */; };
 		51B464616D8B75A85F873AD6 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A30DFBD8E07FCB361FE92DBB /* Assets.xcassets */; };
 		560AE61AE4BAD703D23EF521 /* RateLimitWidgetBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A96B527EC653F399FB2EA3D /* RateLimitWidgetBundle.swift */; };
 		63537C932FF34741B570A2CF /* CopilotProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = C96FBC0683167D0C687EE165 /* CopilotProvider.swift */; };
 		6B3B06244764FD9A12A4F89B /* main.swift in Sources */ = {isa = PBXBuildFile; fileRef = 910FF96EBC445D2FE2FB3FAA /* main.swift */; };
+		70547BD75425780D00683E2B /* Localization.swift in Sources */ = {isa = PBXBuildFile; fileRef = B302B4DBFBFF6D97375B7029 /* Localization.swift */; };
 		8F7F9F867C67D9D305E0A1A6 /* MenuBarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A886F03C8A7F1539A41827D /* MenuBarView.swift */; };
 		A0C5F7E48245F228C505FE6D /* CursorProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA7F07613DCB5A3AF44B32E2 /* CursorProvider.swift */; };
 		DD8E654552C45BA9247EF01A /* ClaudeProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BBACE15680E7128F1FF93B9 /* ClaudeProvider.swift */; };
@@ -62,6 +64,7 @@
 		910FF96EBC445D2FE2FB3FAA /* main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = main.swift; sourceTree = "<group>"; };
 		A30DFBD8E07FCB361FE92DBB /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		A3B1A140DB66DB4D236AA3CD /* DesignSystem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesignSystem.swift; sourceTree = "<group>"; };
+		B302B4DBFBFF6D97375B7029 /* Localization.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Localization.swift; sourceTree = "<group>"; };
 		BBFDDAE74B32658CF86DF1F5 /* CodexProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CodexProvider.swift; sourceTree = "<group>"; };
 		BF8B35610C2AA165C22C0F8A /* SharedQuotaStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedQuotaStore.swift; sourceTree = "<group>"; };
 		C96FBC0683167D0C687EE165 /* CopilotProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CopilotProvider.swift; sourceTree = "<group>"; };
@@ -103,6 +106,7 @@
 		9DDED301AF04F3EDDC6610E5 /* Shared */ = {
 			isa = PBXGroup;
 			children = (
+				B302B4DBFBFF6D97375B7029 /* Localization.swift */,
 				BF8B35610C2AA165C22C0F8A /* SharedQuotaStore.swift */,
 			);
 			name = Shared;
@@ -241,6 +245,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				70547BD75425780D00683E2B /* Localization.swift in Sources */,
 				2032E81216ABE57860A4A1FC /* Models.swift in Sources */,
 				560AE61AE4BAD703D23EF521 /* RateLimitWidgetBundle.swift in Sources */,
 				F0AFEB24551C0A05519E01A6 /* SharedQuotaStore.swift in Sources */,
@@ -259,6 +264,7 @@
 				A0C5F7E48245F228C505FE6D /* CursorProvider.swift in Sources */,
 				32278F6977C309C7565A3840 /* DesignSystem.swift in Sources */,
 				418C2757123F088A76E5A389 /* GeminiCLIProvider.swift in Sources */,
+				4491BBC7AF504C5BB75A1962 /* Localization.swift in Sources */,
 				8F7F9F867C67D9D305E0A1A6 /* MenuBarView.swift in Sources */,
 				E50BC7250396DDEDC7DF0921 /* Models.swift in Sources */,
 				E2D0A17A49AE7EF83495CC0C /* QuotaManager.swift in Sources */,

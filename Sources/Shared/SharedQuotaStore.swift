@@ -8,9 +8,19 @@ enum SharedQuotaStore {
         let snapshots: [ProviderSnapshot]
         let updatedAt: Date
         let metricModeRaw: String
+        let languageRaw: String?
+        let widgetThemeRaw: String?
 
         var metricMode: DisplayMetricMode {
             DisplayMetricMode(rawValue: metricModeRaw) ?? .remaining
+        }
+
+        var language: AppLanguage {
+            languageRaw.flatMap(AppLanguage.init(rawValue:)) ?? .systemDefault
+        }
+
+        var widgetTheme: WidgetTheme {
+            widgetThemeRaw.flatMap(WidgetTheme.init(rawValue:)) ?? .glass
         }
     }
 
@@ -18,7 +28,6 @@ enum SharedQuotaStore {
         if let url = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: appGroupID) {
             return url
         }
-        // Direct fallback path matching macOS Group Containers layout
         let home = FileManager.default.homeDirectoryForCurrentUser
         return home.appendingPathComponent("Library/Group Containers/\(appGroupID)", isDirectory: true)
     }
@@ -27,7 +36,12 @@ enum SharedQuotaStore {
         containerURL?.appendingPathComponent(fileName)
     }
 
-    static func save(snapshots: [ProviderSnapshot], metricMode: DisplayMetricMode) {
+    static func save(
+        snapshots: [ProviderSnapshot],
+        metricMode: DisplayMetricMode,
+        language: AppLanguage,
+        widgetTheme: WidgetTheme
+    ) {
         guard let url = snapshotFileURL else { return }
         let dir = url.deletingLastPathComponent()
         try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
@@ -35,7 +49,9 @@ enum SharedQuotaStore {
         let payload = Payload(
             snapshots: snapshots,
             updatedAt: Date(),
-            metricModeRaw: metricMode.rawValue
+            metricModeRaw: metricMode.rawValue,
+            languageRaw: language.rawValue,
+            widgetThemeRaw: widgetTheme.rawValue
         )
 
         let encoder = JSONEncoder()

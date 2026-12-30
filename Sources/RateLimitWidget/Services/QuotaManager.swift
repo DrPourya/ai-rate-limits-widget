@@ -13,6 +13,8 @@ final class QuotaManager: ObservableObject {
     @AppStorage("displayMetricMode") var metricModeRaw: String = DisplayMetricMode.remaining.rawValue
     @AppStorage("refreshIntervalMinutes") var refreshIntervalMinutes: Int = 3
     @AppStorage("menuBarDisplayStyle") var menuBarStyleRaw: String = MenuBarDisplayStyle.iconOnly.rawValue
+    @AppStorage("appLanguage") var languageRaw: String = AppLanguage.systemDefault.rawValue
+    @AppStorage("widgetTheme") var widgetThemeRaw: String = WidgetTheme.glass.rawValue
 
     private static let enabledProvidersKey = "enabledProvidersList"
 
@@ -29,6 +31,24 @@ final class QuotaManager: ObservableObject {
         get { MenuBarDisplayStyle(rawValue: menuBarStyleRaw) ?? .iconOnly }
         set {
             menuBarStyleRaw = newValue.rawValue
+            objectWillChange.send()
+        }
+    }
+
+    var language: AppLanguage {
+        get { AppLanguage(rawValue: languageRaw) ?? .systemDefault }
+        set {
+            languageRaw = newValue.rawValue
+            syncToWidget()
+            objectWillChange.send()
+        }
+    }
+
+    var widgetTheme: WidgetTheme {
+        get { WidgetTheme(rawValue: widgetThemeRaw) ?? .glass }
+        set {
+            widgetThemeRaw = newValue.rawValue
+            syncToWidget()
             objectWillChange.send()
         }
     }
@@ -172,7 +192,12 @@ final class QuotaManager: ObservableObject {
     }
 
     func syncToWidget() {
-        SharedQuotaStore.save(snapshots: orderedSnapshots, metricMode: metricMode)
+        SharedQuotaStore.save(
+            snapshots: orderedSnapshots,
+            metricMode: metricMode,
+            language: language,
+            widgetTheme: widgetTheme
+        )
         WidgetCenter.shared.reloadAllTimelines()
     }
 

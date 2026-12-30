@@ -205,6 +205,7 @@ struct QuotaBarRow: View {
 struct ProviderCardView: View {
     let snapshot: ProviderSnapshot
     let metricMode: DisplayMetricMode
+    let language: AppLanguage
     let now: Date
     var compact: Bool = false
 
@@ -247,7 +248,7 @@ struct ProviderCardView: View {
                     HStack(spacing: 6) {
                         ProgressView()
                             .controlSize(.small)
-                        Text("در حال دریافت سهمیه...")
+                        Text(L10n.loading(language))
                             .font(.system(size: 11))
                             .foregroundStyle(.secondary)
                     }
@@ -259,7 +260,7 @@ struct ProviderCardView: View {
                         .lineLimit(2)
                         .padding(.vertical, 2)
                 default:
-                    Text("داده‌ای موجود نیست")
+                    Text(L10n.noData(language))
                         .font(.system(size: 11))
                         .foregroundStyle(.secondary)
                 }
