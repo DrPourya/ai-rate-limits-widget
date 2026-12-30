@@ -146,15 +146,3 @@ enum DisplayMetricMode: String, CaseIterable {
         }
     }
 }
-
-enum WidgetWindowLevelMode: String, CaseIterable {
-    case desktop
-    case floating
-
-    var title: String {
-        switch self {
-        case .desktop: return "روی دسکتاپ"
-        case .floating: return "همیشه بالا"
-        }
-    }
-}

@@ -108,9 +108,7 @@ RateLimitWidget/
 │   │   │   └── QuotaManager.swift
 │   │   └── UI/
 │   │       ├── DesignSystem.swift
-│   │       ├── MenuBarView.swift
-│   │       ├── DesktopWidgetView.swift
-│   │       └── DesktopWidgetController.swift
+│   │       └── MenuBarView.swift
 │   └── WidgetExtension/
 │       └── RateLimitWidgetBundle.swift   # Native macOS WidgetKit extension
 ├── assets/

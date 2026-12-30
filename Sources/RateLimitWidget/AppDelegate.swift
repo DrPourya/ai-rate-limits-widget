@@ -7,20 +7,16 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private let manager = QuotaManager()
     private var statusItem: NSStatusItem!
     private var popover: NSPopover!
-    private var widgetController: DesktopWidgetController!
     private var cancellables = Set<AnyCancellable>()
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         NSApp.setActivationPolicy(.accessory)
-
-        widgetController = DesktopWidgetController(manager: manager)
 
         setupStatusItem()
         setupPopover()
         bindUpdates()
 
         manager.start()
-        widgetController.updateVisibility()
     }
 
     private func setupStatusItem() {
@@ -41,12 +37,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         popover.contentViewController = NSHostingController(
             rootView: MenuBarView(
                 manager: manager,
-                onToggleDesktopWidget: { [weak self] in
-                    self?.widgetController.updateVisibility()
-                },
-                onChangeWidgetLevel: { [weak self] in
-                    self?.widgetController.applyWindowLevel()
-                },
                 onQuit: {
                     NSApp.terminate(nil)
                 }

@@ -9,7 +9,6 @@
 /* Begin PBXBuildFile section */
 		059CAAE2CB25EA0043CCD312 /* AntigravityProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06C1A4E3AB6B51247E7C779A /* AntigravityProvider.swift */; };
 		2032E81216ABE57860A4A1FC /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C60604B233F7EEF84F3141C /* Models.swift */; };
-		27CEF65DB15508174001B1EF /* DesktopWidgetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1FB778CFE61100D849FB3FB3 /* DesktopWidgetView.swift */; };
 		30AD6ADDDCAC0CC5FEFAC77D /* RateLimitWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = E24F6733E7EEF334C5B36126 /* RateLimitWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		32278F6977C309C7565A3840 /* DesignSystem.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3B1A140DB66DB4D236AA3CD /* DesignSystem.swift */; };
 		360C8CCA319EEF20BC6C5B08 /* SharedQuotaStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF8B35610C2AA165C22C0F8A /* SharedQuotaStore.swift */; };
@@ -18,7 +17,6 @@
 		6B3B06244764FD9A12A4F89B /* main.swift in Sources */ = {isa = PBXBuildFile; fileRef = 910FF96EBC445D2FE2FB3FAA /* main.swift */; };
 		8F7F9F867C67D9D305E0A1A6 /* MenuBarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A886F03C8A7F1539A41827D /* MenuBarView.swift */; };
 		DD8E654552C45BA9247EF01A /* ClaudeProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BBACE15680E7128F1FF93B9 /* ClaudeProvider.swift */; };
-		E1D6AC8B2036484A024E4D69 /* DesktopWidgetController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5163246246F56369AF349A8A /* DesktopWidgetController.swift */; };
 		E2D0A17A49AE7EF83495CC0C /* QuotaManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7B107A7C97E92FFD090E1C5 /* QuotaManager.swift */; };
 		E50BC7250396DDEDC7DF0921 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C60604B233F7EEF84F3141C /* Models.swift */; };
 		F0AFEB24551C0A05519E01A6 /* SharedQuotaStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF8B35610C2AA165C22C0F8A /* SharedQuotaStore.swift */; };
@@ -53,10 +51,8 @@
 /* Begin PBXFileReference section */
 		06C1A4E3AB6B51247E7C779A /* AntigravityProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AntigravityProvider.swift; sourceTree = "<group>"; };
 		0C60604B233F7EEF84F3141C /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
-		1FB778CFE61100D849FB3FB3 /* DesktopWidgetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesktopWidgetView.swift; sourceTree = "<group>"; };
 		3A96B527EC653F399FB2EA3D /* RateLimitWidgetBundle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RateLimitWidgetBundle.swift; sourceTree = "<group>"; };
 		4BBACE15680E7128F1FF93B9 /* ClaudeProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClaudeProvider.swift; sourceTree = "<group>"; };
-		5163246246F56369AF349A8A /* DesktopWidgetController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesktopWidgetController.swift; sourceTree = "<group>"; };
 		8A886F03C8A7F1539A41827D /* MenuBarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarView.swift; sourceTree = "<group>"; };
 		90E75B5B602DD1A70B90D9CD /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		910FF96EBC445D2FE2FB3FAA /* main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = main.swift; sourceTree = "<group>"; };
@@ -111,8 +107,6 @@
 			isa = PBXGroup;
 			children = (
 				A3B1A140DB66DB4D236AA3CD /* DesignSystem.swift */,
-				5163246246F56369AF349A8A /* DesktopWidgetController.swift */,
-				1FB778CFE61100D849FB3FB3 /* DesktopWidgetView.swift */,
 				8A886F03C8A7F1539A41827D /* MenuBarView.swift */,
 			);
 			path = UI;
@@ -253,8 +247,6 @@
 				DD8E654552C45BA9247EF01A /* ClaudeProvider.swift in Sources */,
 				FD912E6EFD9CC516A0E1CCF1 /* CodexProvider.swift in Sources */,
 				32278F6977C309C7565A3840 /* DesignSystem.swift in Sources */,
-				E1D6AC8B2036484A024E4D69 /* DesktopWidgetController.swift in Sources */,
-				27CEF65DB15508174001B1EF /* DesktopWidgetView.swift in Sources */,
 				8F7F9F867C67D9D305E0A1A6 /* MenuBarView.swift in Sources */,
 				E50BC7250396DDEDC7DF0921 /* Models.swift in Sources */,
 				E2D0A17A49AE7EF83495CC0C /* QuotaManager.swift in Sources */,

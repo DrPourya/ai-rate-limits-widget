@@ -2,8 +2,6 @@ import SwiftUI
 
 struct MenuBarView: View {
     @ObservedObject var manager: QuotaManager
-    let onToggleDesktopWidget: () -> Void
-    let onChangeWidgetLevel: () -> Void
     let onQuit: () -> Void
 
     var body: some View {
@@ -57,17 +55,6 @@ struct MenuBarView: View {
             Spacer()
 
             Button {
-                manager.showDesktopWidget.toggle()
-                onToggleDesktopWidget()
-            } label: {
-                Image(systemName: manager.showDesktopWidget ? "macwindow.on.rectangle" : "macwindow")
-                    .font(.system(size: 13))
-                    .foregroundStyle(manager.showDesktopWidget ? Color.accentColor : Color.secondary)
-            }
-            .buttonStyle(.borderless)
-            .help(manager.showDesktopWidget ? "مخفی کردن ویجت دسکتاپ" : "نمایش ویجت دسکتاپ")
-
-            Button {
                 Task { await manager.refreshAll(force: true) }
             } label: {
                 if manager.isRefreshing {
@@ -94,21 +81,6 @@ struct MenuBarView: View {
                 Spacer()
 
                 Menu {
-                    Picker("حالت ویجت دسکتاپ", selection: $manager.widgetLevelModeRaw) {
-                        ForEach(WidgetWindowLevelMode.allCases, id: \.rawValue) { mode in
-                            Text(mode.title).tag(mode.rawValue)
-                        }
-                    }
-                    .onChange(of: manager.widgetLevelModeRaw) { _, _ in
-                        onChangeWidgetLevel()
-                    }
-
-                    Divider()
-
-                    Toggle("ویجت فشرده", isOn: $manager.widgetCompactMode)
-
-                    Divider()
-
                     Picker("بازهٔ بروزرسانی", selection: $manager.refreshIntervalMinutes) {
                         Text("هر ۲ دقیقه").tag(2)
                         Text("هر ۳ دقیقه").tag(3)

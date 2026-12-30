@@ -17,23 +17,12 @@ final class QuotaManager: ObservableObject {
     @AppStorage("displayMetricMode") var metricModeRaw: String = DisplayMetricMode.remaining.rawValue
     @AppStorage("refreshIntervalMinutes") var refreshIntervalMinutes: Int = 3
     @AppStorage("showMenuBarPercentages") var showMenuBarPercentages: Bool = true
-    @AppStorage("showDesktopWidget") var showDesktopWidget: Bool = false
-    @AppStorage("widgetLevelMode") var widgetLevelModeRaw: String = WidgetWindowLevelMode.desktop.rawValue
-    @AppStorage("widgetCompactMode") var widgetCompactMode: Bool = false
 
     var metricMode: DisplayMetricMode {
         get { DisplayMetricMode(rawValue: metricModeRaw) ?? .remaining }
         set {
             metricModeRaw = newValue.rawValue
             syncToWidget()
-            objectWillChange.send()
-        }
-    }
-
-    var widgetLevelMode: WidgetWindowLevelMode {
-        get { WidgetWindowLevelMode(rawValue: widgetLevelModeRaw) ?? .desktop }
-        set {
-            widgetLevelModeRaw = newValue.rawValue
             objectWillChange.send()
         }
     }
