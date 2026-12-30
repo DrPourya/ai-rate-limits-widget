@@ -5,49 +5,71 @@ struct MenuBarView: View {
     let onQuit: () -> Void
 
     var body: some View {
-        VStack(spacing: 12) {
-            headerBar
+        ZStack {
+            LiquidGlassBackground(cornerRadius: 18, tint: Color.accentColor)
 
-            Picker("", selection: $manager.metricModeRaw) {
-                ForEach(DisplayMetricMode.allCases, id: \.rawValue) { mode in
-                    Text(mode.title).tag(mode.rawValue)
-                }
-            }
-            .pickerStyle(.segmented)
-            .labelsHidden()
+            VStack(spacing: 12) {
+                headerBar
 
-            ScrollView(.vertical, showsIndicators: false) {
-                VStack(spacing: 9) {
-                    ForEach(manager.orderedSnapshots) { snapshot in
-                        ProviderCardView(
-                            snapshot: snapshot,
-                            metricMode: manager.metricMode,
-                            now: manager.now
-                        )
+                Picker("", selection: $manager.metricModeRaw) {
+                    ForEach(DisplayMetricMode.allCases, id: \.rawValue) { mode in
+                        Text(mode.title).tag(mode.rawValue)
                     }
                 }
+                .pickerStyle(.segmented)
+                .labelsHidden()
+                .onChange(of: manager.metricModeRaw) { _, _ in
+                    manager.syncToWidget()
+                }
+
+                ScrollView(.vertical, showsIndicators: false) {
+                    VStack(spacing: 9) {
+                        ForEach(manager.orderedSnapshots) { snapshot in
+                            ProviderCardView(
+                                snapshot: snapshot,
+                                metricMode: manager.metricMode,
+                                now: manager.now
+                            )
+                        }
+                    }
+                    .padding(.vertical, 1)
+                }
+                .frame(maxHeight: 450)
+
+                Divider()
+                    .opacity(0.35)
+
+                footerControls
             }
-            .frame(maxHeight: 430)
-
-            Divider()
-                .opacity(0.5)
-
-            footerControls
+            .padding(14)
         }
-        .padding(14)
-        .frame(width: 348)
+        .frame(width: 356)
     }
 
     private var headerBar: some View {
-        HStack(spacing: 8) {
-            Image(systemName: "gauge.with.dots.needle.67percent")
-                .font(.system(size: 15, weight: .semibold))
-                .foregroundStyle(.tint)
+        HStack(spacing: 9) {
+            ZStack {
+                Circle()
+                    .fill(
+                        LinearGradient(
+                            colors: [
+                                Color(red: 0.10, green: 0.72, blue: 0.56).opacity(0.30),
+                                Color(red: 0.35, green: 0.52, blue: 0.98).opacity(0.30)
+                            ],
+                            startPoint: .topLeading,
+                            endPoint: .bottomTrailing
+                        )
+                    )
+                    .frame(width: 30, height: 30)
+                Image(systemName: "gauge.with.dots.needle.67percent")
+                    .font(.system(size: 14, weight: .semibold))
+                    .foregroundStyle(.primary)
+            }
 
             VStack(alignment: .leading, spacing: 1) {
                 Text("AI Rate Limits")
                     .font(.system(size: 13.5, weight: .bold))
-                Text("Codex · Claude · Antigravity")
+                Text("\(manager.orderedEnabledProviders.count) ایجنت فعال")
                     .font(.system(size: 10.5))
                     .foregroundStyle(.secondary)
             }
@@ -57,13 +79,17 @@ struct MenuBarView: View {
             Button {
                 Task { await manager.refreshAll(force: true) }
             } label: {
-                if manager.isRefreshing {
-                    ProgressView()
-                        .controlSize(.small)
-                } else {
-                    Image(systemName: "arrow.clockwise")
-                        .font(.system(size: 13, weight: .medium))
+                Group {
+                    if manager.isRefreshing {
+                        ProgressView()
+                            .controlSize(.small)
+                    } else {
+                        Image(systemName: "arrow.clockwise")
+                            .font(.system(size: 12.5, weight: .semibold))
+                    }
                 }
+                .frame(width: 26, height: 26)
+                .background(Color.white.opacity(0.10), in: Circle())
             }
             .buttonStyle(.borderless)
             .disabled(manager.isRefreshing)
@@ -72,38 +98,58 @@ struct MenuBarView: View {
     }
 
     private var footerControls: some View {
-        VStack(spacing: 8) {
-            HStack(spacing: 10) {
-                Toggle("درصد در منوبار", isOn: $manager.showMenuBarPercentages)
-                    .toggleStyle(.checkbox)
-                    .font(.system(size: 11))
-
-                Spacer()
-
-                Menu {
-                    Picker("بازهٔ بروزرسانی", selection: $manager.refreshIntervalMinutes) {
-                        Text("هر ۲ دقیقه").tag(2)
-                        Text("هر ۳ دقیقه").tag(3)
-                        Text("هر ۵ دقیقه").tag(5)
-                        Text("هر ۱۰ دقیقه").tag(10)
+        HStack(spacing: 10) {
+            Menu {
+                Section("ایجنت‌های فعال") {
+                    ForEach(ProviderID.allCases) { provider in
+                        Toggle(isOn: Binding(
+                            get: { manager.isEnabled(provider) },
+                            set: { manager.setEnabled(provider, enabled: $0) }
+                        )) {
+                            Label(provider.displayName, systemImage: provider.symbolName)
+                        }
                     }
-                    .onChange(of: manager.refreshIntervalMinutes) { _, _ in
-                        manager.rescheduleRefreshTimer()
-                    }
-                } label: {
-                    Label("تنظیمات", systemImage: "slider.horizontal.3")
-                        .font(.system(size: 11))
                 }
-                .menuStyle(.borderlessButton)
-                .fixedSize()
-
-                Button("خروج") {
-                    onQuit()
-                }
-                .buttonStyle(.borderless)
-                .font(.system(size: 11))
-                .foregroundStyle(.secondary)
+            } label: {
+                Label("ایجنت‌ها", systemImage: "square.grid.2x2")
+                    .font(.system(size: 11, weight: .medium))
             }
+            .menuStyle(.borderlessButton)
+            .fixedSize()
+
+            Spacer()
+
+            Menu {
+                Picker("نمایش منوبار", selection: $manager.menuBarStyleRaw) {
+                    ForEach(MenuBarDisplayStyle.allCases, id: \.rawValue) { style in
+                        Text(style.title).tag(style.rawValue)
+                    }
+                }
+
+                Divider()
+
+                Picker("بازهٔ بروزرسانی", selection: $manager.refreshIntervalMinutes) {
+                    Text("هر ۲ دقیقه").tag(2)
+                    Text("هر ۳ دقیقه").tag(3)
+                    Text("هر ۵ دقیقه").tag(5)
+                    Text("هر ۱۰ دقیقه").tag(10)
+                }
+                .onChange(of: manager.refreshIntervalMinutes) { _, _ in
+                    manager.rescheduleRefreshTimer()
+                }
+            } label: {
+                Label("تنظیمات", systemImage: "slider.horizontal.3")
+                    .font(.system(size: 11, weight: .medium))
+            }
+            .menuStyle(.borderlessButton)
+            .fixedSize()
+
+            Button("خروج") {
+                onQuit()
+            }
+            .buttonStyle(.borderless)
+            .font(.system(size: 11))
+            .foregroundStyle(.secondary)
         }
     }
 }

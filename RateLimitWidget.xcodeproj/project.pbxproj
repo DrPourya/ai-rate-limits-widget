@@ -12,10 +12,13 @@
 		30AD6ADDDCAC0CC5FEFAC77D /* RateLimitWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = E24F6733E7EEF334C5B36126 /* RateLimitWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		32278F6977C309C7565A3840 /* DesignSystem.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3B1A140DB66DB4D236AA3CD /* DesignSystem.swift */; };
 		360C8CCA319EEF20BC6C5B08 /* SharedQuotaStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF8B35610C2AA165C22C0F8A /* SharedQuotaStore.swift */; };
+		418C2757123F088A76E5A389 /* GeminiCLIProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8DC21D153C43E60B2F701557 /* GeminiCLIProvider.swift */; };
 		51B464616D8B75A85F873AD6 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A30DFBD8E07FCB361FE92DBB /* Assets.xcassets */; };
 		560AE61AE4BAD703D23EF521 /* RateLimitWidgetBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A96B527EC653F399FB2EA3D /* RateLimitWidgetBundle.swift */; };
+		63537C932FF34741B570A2CF /* CopilotProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = C96FBC0683167D0C687EE165 /* CopilotProvider.swift */; };
 		6B3B06244764FD9A12A4F89B /* main.swift in Sources */ = {isa = PBXBuildFile; fileRef = 910FF96EBC445D2FE2FB3FAA /* main.swift */; };
 		8F7F9F867C67D9D305E0A1A6 /* MenuBarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A886F03C8A7F1539A41827D /* MenuBarView.swift */; };
+		A0C5F7E48245F228C505FE6D /* CursorProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA7F07613DCB5A3AF44B32E2 /* CursorProvider.swift */; };
 		DD8E654552C45BA9247EF01A /* ClaudeProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BBACE15680E7128F1FF93B9 /* ClaudeProvider.swift */; };
 		E2D0A17A49AE7EF83495CC0C /* QuotaManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7B107A7C97E92FFD090E1C5 /* QuotaManager.swift */; };
 		E50BC7250396DDEDC7DF0921 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C60604B233F7EEF84F3141C /* Models.swift */; };
@@ -54,15 +57,18 @@
 		3A96B527EC653F399FB2EA3D /* RateLimitWidgetBundle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RateLimitWidgetBundle.swift; sourceTree = "<group>"; };
 		4BBACE15680E7128F1FF93B9 /* ClaudeProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClaudeProvider.swift; sourceTree = "<group>"; };
 		8A886F03C8A7F1539A41827D /* MenuBarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarView.swift; sourceTree = "<group>"; };
+		8DC21D153C43E60B2F701557 /* GeminiCLIProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GeminiCLIProvider.swift; sourceTree = "<group>"; };
 		90E75B5B602DD1A70B90D9CD /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		910FF96EBC445D2FE2FB3FAA /* main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = main.swift; sourceTree = "<group>"; };
 		A30DFBD8E07FCB361FE92DBB /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		A3B1A140DB66DB4D236AA3CD /* DesignSystem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesignSystem.swift; sourceTree = "<group>"; };
 		BBFDDAE74B32658CF86DF1F5 /* CodexProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CodexProvider.swift; sourceTree = "<group>"; };
 		BF8B35610C2AA165C22C0F8A /* SharedQuotaStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedQuotaStore.swift; sourceTree = "<group>"; };
+		C96FBC0683167D0C687EE165 /* CopilotProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CopilotProvider.swift; sourceTree = "<group>"; };
 		E24F6733E7EEF334C5B36126 /* RateLimitWidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = RateLimitWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		F523F90C3EFACE077DEC6D6B /* RateLimitWidget.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = RateLimitWidget.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		F7B107A7C97E92FFD090E1C5 /* QuotaManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuotaManager.swift; sourceTree = "<group>"; };
+		FA7F07613DCB5A3AF44B32E2 /* CursorProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CursorProvider.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
@@ -132,6 +138,9 @@
 				06C1A4E3AB6B51247E7C779A /* AntigravityProvider.swift */,
 				4BBACE15680E7128F1FF93B9 /* ClaudeProvider.swift */,
 				BBFDDAE74B32658CF86DF1F5 /* CodexProvider.swift */,
+				C96FBC0683167D0C687EE165 /* CopilotProvider.swift */,
+				FA7F07613DCB5A3AF44B32E2 /* CursorProvider.swift */,
+				8DC21D153C43E60B2F701557 /* GeminiCLIProvider.swift */,
 				F7B107A7C97E92FFD090E1C5 /* QuotaManager.swift */,
 			);
 			path = Services;
@@ -246,7 +255,10 @@
 				F91F1EFFA8B4AB3DF4A33CCE /* AppDelegate.swift in Sources */,
 				DD8E654552C45BA9247EF01A /* ClaudeProvider.swift in Sources */,
 				FD912E6EFD9CC516A0E1CCF1 /* CodexProvider.swift in Sources */,
+				63537C932FF34741B570A2CF /* CopilotProvider.swift in Sources */,
+				A0C5F7E48245F228C505FE6D /* CursorProvider.swift in Sources */,
 				32278F6977C309C7565A3840 /* DesignSystem.swift in Sources */,
+				418C2757123F088A76E5A389 /* GeminiCLIProvider.swift in Sources */,
 				8F7F9F867C67D9D305E0A1A6 /* MenuBarView.swift in Sources */,
 				E50BC7250396DDEDC7DF0921 /* Models.swift in Sources */,
 				E2D0A17A49AE7EF83495CC0C /* QuotaManager.swift in Sources */,

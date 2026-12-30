@@ -59,6 +59,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         guard let button = statusItem?.button else { return }
         let title = manager.menuBarTitle()
         button.title = title.isEmpty ? "" : " \(title)"
+        button.imagePosition = title.isEmpty ? .imageOnly : .imageLeading
     }
 
     @objc private func togglePopover(_ sender: AnyObject?) {

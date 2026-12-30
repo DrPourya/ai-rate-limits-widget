@@ -87,7 +87,7 @@ struct QuotaTimelineProvider: TimelineProvider {
             )
         }
 
-        // Guarantee consistent ordering: Codex, Claude, Antigravity
+        // Preserve consistent ordering across all supported providers
         let byID = Dictionary(uniqueKeysWithValues: payload.snapshots.map { ($0.provider, $0) })
         let ordered = ProviderID.allCases.compactMap { byID[$0] }
 
@@ -144,8 +144,8 @@ struct RateLimitWidgetEntryView: View {
                 Spacer()
             }
 
-            VStack(spacing: 7) {
-                ForEach(entry.snapshots) { snapshot in
+            VStack(spacing: entry.snapshots.count > 3 ? 5 : 7) {
+                ForEach(Array(entry.snapshots.prefix(4))) { snapshot in
                     VStack(alignment: .leading, spacing: 2.5) {
                         HStack(spacing: 4) {
                             Image(systemName: snapshot.provider.symbolName)
@@ -220,7 +220,7 @@ struct RateLimitWidgetEntryView: View {
             }
 
             HStack(spacing: 8) {
-                ForEach(entry.snapshots) { snapshot in
+                ForEach(Array(entry.snapshots.prefix(3))) { snapshot in
                     VStack(alignment: .leading, spacing: 6) {
                         HStack(spacing: 4) {
                             Image(systemName: snapshot.provider.symbolName)
@@ -298,8 +298,8 @@ struct RateLimitWidgetEntryView: View {
                 }
             }
 
-            VStack(spacing: 8) {
-                ForEach(entry.snapshots) { snapshot in
+            VStack(spacing: entry.snapshots.count > 3 ? 6 : 8) {
+                ForEach(Array(entry.snapshots.prefix(6))) { snapshot in
                     VStack(alignment: .leading, spacing: 6) {
                         HStack(spacing: 6) {
                             Image(systemName: snapshot.provider.symbolName)

@@ -5,14 +5,29 @@ enum ProviderID: String, CaseIterable, Identifiable, Codable {
     case codex
     case claude
     case antigravity
+    case copilot
+    case cursor
+    case geminiCLI
 
     var id: String { rawValue }
+
+    var isDefaultEnabled: Bool {
+        switch self {
+        case .codex, .claude, .antigravity:
+            return true
+        case .copilot, .cursor, .geminiCLI:
+            return false
+        }
+    }
 
     var displayName: String {
         switch self {
         case .codex: return "Codex"
         case .claude: return "Claude"
         case .antigravity: return "Antigravity"
+        case .copilot: return "Copilot"
+        case .cursor: return "Cursor"
+        case .geminiCLI: return "Gemini CLI"
         }
     }
 
@@ -21,6 +36,9 @@ enum ProviderID: String, CaseIterable, Identifiable, Codable {
         case .codex: return "CDX"
         case .claude: return "CLD"
         case .antigravity: return "AGY"
+        case .copilot: return "CPL"
+        case .cursor: return "CSR"
+        case .geminiCLI: return "GEM"
         }
     }
 
@@ -29,14 +47,20 @@ enum ProviderID: String, CaseIterable, Identifiable, Codable {
         case .codex: return "terminal.fill"
         case .claude: return "sparkles"
         case .antigravity: return "atom"
+        case .copilot: return "chevron.left.forwardslash.chevron.right"
+        case .cursor: return "cursorarrow.rays"
+        case .geminiCLI: return "diamond.fill"
         }
     }
 
     var accentColor: Color {
         switch self {
-        case .codex: return Color(red: 0.10, green: 0.72, blue: 0.56)      // Teal / OpenAI green
-        case .claude: return Color(red: 0.85, green: 0.47, blue: 0.34)     // Terracotta / Claude orange
-        case .antigravity: return Color(red: 0.35, green: 0.52, blue: 0.98) // Gemini Indigo/Blue
+        case .codex: return Color(red: 0.10, green: 0.72, blue: 0.56)      // Teal / OpenAI
+        case .claude: return Color(red: 0.85, green: 0.47, blue: 0.34)     // Terracotta / Claude
+        case .antigravity: return Color(red: 0.35, green: 0.52, blue: 0.98) // Indigo / Antigravity
+        case .copilot: return Color(red: 0.62, green: 0.46, blue: 0.96)    // Violet / GitHub Copilot
+        case .cursor: return Color(red: 0.25, green: 0.76, blue: 0.94)     // Cyan / Cursor
+        case .geminiCLI: return Color(red: 0.24, green: 0.63, blue: 0.98)  // Sky Blue / Gemini CLI
         }
     }
 }
@@ -110,7 +134,6 @@ struct ProviderSnapshot: Identifiable, Codable, Equatable {
 
     var id: ProviderID { provider }
 
-    /// Primary headline window (prefers 5h window, otherwise lowest remaining)
     var primaryWindow: QuotaWindow? {
         if let fiveHour = windows.first(where: { $0.id.contains("5h") || $0.id.contains("primary") }) {
             return fiveHour
@@ -118,7 +141,6 @@ struct ProviderSnapshot: Identifiable, Codable, Equatable {
         return windows.min(by: { $0.effectiveRemainingPercent < $1.effectiveRemainingPercent })
     }
 
-    /// Lowest remaining percentage across all windows (for alerting/menu bar summary)
     var lowestRemainingPercent: Double? {
         windows.map(\.effectiveRemainingPercent).min()
     }
@@ -143,6 +165,18 @@ enum DisplayMetricMode: String, CaseIterable {
         switch self {
         case .remaining: return "باقیمانده"
         case .used: return "مصرف‌شده"
+        }
+    }
+}
+
+enum MenuBarDisplayStyle: String, CaseIterable {
+    case iconOnly
+    case percentages
+
+    var title: String {
+        switch self {
+        case .iconOnly: return "فقط آیکون"
+        case .percentages: return "آیکون + درصد"
         }
     }
 }

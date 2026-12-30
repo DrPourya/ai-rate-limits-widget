@@ -5,18 +5,16 @@ import WidgetKit
 
 @MainActor
 final class QuotaManager: ObservableObject {
-    @Published var snapshots: [ProviderID: ProviderSnapshot] = [
-        .codex: .placeholder(for: .codex),
-        .claude: .placeholder(for: .claude),
-        .antigravity: .placeholder(for: .antigravity)
-    ]
-
+    @Published var snapshots: [ProviderID: ProviderSnapshot] = [:]
+    @Published var enabledProviders: Set<ProviderID>
     @Published var isRefreshing: Bool = false
     @Published var now: Date = Date()
 
     @AppStorage("displayMetricMode") var metricModeRaw: String = DisplayMetricMode.remaining.rawValue
     @AppStorage("refreshIntervalMinutes") var refreshIntervalMinutes: Int = 3
-    @AppStorage("showMenuBarPercentages") var showMenuBarPercentages: Bool = true
+    @AppStorage("menuBarDisplayStyle") var menuBarStyleRaw: String = MenuBarDisplayStyle.iconOnly.rawValue
+
+    private static let enabledProvidersKey = "enabledProvidersList"
 
     var metricMode: DisplayMetricMode {
         get { DisplayMetricMode(rawValue: metricModeRaw) ?? .remaining }
@@ -27,15 +25,67 @@ final class QuotaManager: ObservableObject {
         }
     }
 
+    var menuBarStyle: MenuBarDisplayStyle {
+        get { MenuBarDisplayStyle(rawValue: menuBarStyleRaw) ?? .iconOnly }
+        set {
+            menuBarStyleRaw = newValue.rawValue
+            objectWillChange.send()
+        }
+    }
+
     private let codexProvider = CodexProvider()
     private let claudeProvider = ClaudeProvider()
     private let antigravityProvider = AntigravityProvider()
+    private let copilotProvider = CopilotProvider()
+    private let cursorProvider = CursorProvider()
+    private let geminiCLIProvider = GeminiCLIProvider()
 
     private var refreshTimer: Timer?
     private var tickTimer: Timer?
 
+    init() {
+        if let saved = UserDefaults.standard.array(forKey: Self.enabledProvidersKey) as? [String] {
+            let parsed = Set(saved.compactMap { ProviderID(rawValue: $0) })
+            self.enabledProviders = parsed.isEmpty ? Set(ProviderID.allCases.filter(\.isDefaultEnabled)) : parsed
+        } else {
+            self.enabledProviders = Set(ProviderID.allCases.filter(\.isDefaultEnabled))
+        }
+
+        for id in ProviderID.allCases {
+            snapshots[id] = .placeholder(for: id)
+        }
+    }
+
+    var orderedEnabledProviders: [ProviderID] {
+        ProviderID.allCases.filter { enabledProviders.contains($0) }
+    }
+
     var orderedSnapshots: [ProviderSnapshot] {
-        ProviderID.allCases.compactMap { snapshots[$0] }
+        orderedEnabledProviders.compactMap { snapshots[$0] }
+    }
+
+    func isEnabled(_ provider: ProviderID) -> Bool {
+        enabledProviders.contains(provider)
+    }
+
+    func setEnabled(_ provider: ProviderID, enabled: Bool) {
+        if enabled {
+            enabledProviders.insert(provider)
+        } else {
+            // Keep at least 1 provider active so UI never becomes blank
+            guard enabledProviders.count > 1 else { return }
+            enabledProviders.remove(provider)
+        }
+
+        UserDefaults.standard.set(enabledProviders.map(\.rawValue), forKey: Self.enabledProvidersKey)
+        syncToWidget()
+        objectWillChange.send()
+
+        if enabled {
+            Task {
+                await refreshSingle(provider)
+            }
+        }
     }
 
     func start() {
@@ -67,18 +117,58 @@ final class QuotaManager: ObservableObject {
         isRefreshing = true
         now = Date()
 
-        async let codexResult = codexProvider.fetch()
-        async let claudeResult = claudeProvider.fetch(force: force)
-        async let agyResult = antigravityProvider.fetch()
+        let targets = orderedEnabledProviders
+        await withTaskGroup(of: (ProviderID, ProviderSnapshot).self) { group in
+            for provider in targets {
+                group.addTask { [codexProvider, claudeProvider, antigravityProvider, copilotProvider, cursorProvider, geminiCLIProvider] in
+                    let snap: ProviderSnapshot
+                    switch provider {
+                    case .codex:
+                        snap = await codexProvider.fetch()
+                    case .claude:
+                        snap = await claudeProvider.fetch(force: force)
+                    case .antigravity:
+                        snap = await antigravityProvider.fetch()
+                    case .copilot:
+                        snap = await copilotProvider.fetch()
+                    case .cursor:
+                        snap = await cursorProvider.fetch()
+                    case .geminiCLI:
+                        snap = await geminiCLIProvider.fetch()
+                    }
+                    return (provider, snap)
+                }
+            }
 
-        let (codex, claude, agy) = await (codexResult, claudeResult, agyResult)
+            for await (id, snap) in group {
+                snapshots[id] = snap
+            }
+        }
 
-        snapshots[.codex] = codex
-        snapshots[.claude] = claude
-        snapshots[.antigravity] = agy
         now = Date()
         syncToWidget()
         isRefreshing = false
+    }
+
+    func refreshSingle(_ provider: ProviderID) async {
+        let snap: ProviderSnapshot
+        switch provider {
+        case .codex:
+            snap = await codexProvider.fetch()
+        case .claude:
+            snap = await claudeProvider.fetch(force: true)
+        case .antigravity:
+            snap = await antigravityProvider.fetch()
+        case .copilot:
+            snap = await copilotProvider.fetch()
+        case .cursor:
+            snap = await cursorProvider.fetch()
+        case .geminiCLI:
+            snap = await geminiCLIProvider.fetch()
+        }
+        snapshots[provider] = snap
+        now = Date()
+        syncToWidget()
     }
 
     func syncToWidget() {
@@ -87,9 +177,9 @@ final class QuotaManager: ObservableObject {
     }
 
     func menuBarTitle() -> String {
-        guard showMenuBarPercentages else { return "" }
+        guard menuBarStyle == .percentages else { return "" }
 
-        let parts: [String] = ProviderID.allCases.map { provider in
+        let parts: [String] = orderedEnabledProviders.map { provider in
             guard let snap = snapshots[provider], let window = snap.primaryWindow else {
                 return "\(provider.shortCode) --"
             }
