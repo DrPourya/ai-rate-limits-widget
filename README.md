@@ -16,6 +16,10 @@
 </p>
 
 <p align="center">
+  <strong>English</strong> · <a href="#-راهنمای-کامل-فارسی"><strong>فارسی (راهنمای کامل)</strong></a>
+</p>
+
+<p align="center">
   <img src="assets/hero_banner.jpg" alt="AI Rate Limits macOS WidgetKit & Menu Bar Preview" width="100%" />
 </p>
 
@@ -138,14 +142,81 @@ RateLimitWidget/
 
 ---
 
-## راهنمای فارسی
+## 🇮🇷 راهنمای کامل فارسی
 
-اپ **AI Rate Limits** یک ابزار سبک نیتیو مک (منوبار + ویجت رسمی **WidgetKit**) است که میزان ریت‌لیمیت و سهمیهٔ **Codex**، **Claude Code** و **Antigravity** را یکجا روی دسکتاپ، مرکز اعلان (Notification Center) و نوار منوی مک نمایش می‌دهد.
+اپ **AI Rate Limits** یک ابزار سبک نیتیو مک (اپلیکیشن منوبار + اکستنشن رسمی **WidgetKit**) است که میزان ریت‌لیمیت و سهمیهٔ **Codex**، **Claude Code** و **Antigravity** را به‌صورت یکجا در نوار منوی مک، دسکتاپ و مرکز اعلان (Notification Center) نمایش می‌دهد.
 
-### نصب و استفاده
-1. فایل نصبی **`AI-Rate-Limits-1.0.0.dmg`** را از بخش **Releases** دانلود کنید.
-2. اپلیکیشن **`RateLimitWidget.app`** را داخل پوشهٔ **Applications** بکشید و یک‌بار اجرا کنید.
-3. روی دسکتاپ کلیک راست کنید → **Edit Widgets...** → عبارت **AI Rate Limits** را جستجو کرده و یکی از سایزهای **Small**، **Medium** یا **Large** را روی دسکتاپ قرار دهید.
+### ویژگی‌ها
+- **ویجت نیتیو WidgetKit مک:** قابل افزودن مستقیم از گالری **Edit Widgets** به دسکتاپ یا Notification Center در ۳ اندازه:
+  - **Small:** نمایش خلاصهٔ درصد و نوار پیشرفت هر سه سرویس (`Codex`، `Claude`، `Antigravity`).
+  - **Medium:** کارت سه‌ستونه با پنجره‌های `5h` و `Weekly` همراه با تایمر ریست (`↺`).
+  - **Large:** داشبورد کامل با نمایش همهٔ پنجره‌ها، از جمله گروه‌های **Gemini** و **Claude/GPT** در Antigravity.
+- **اپ سبک منوبار (`LSUIElement`):** بدون اشغال فضا در Dock، درصد زندهٔ هر سه سرویس (`CDX · CLD · AGY`) را در منوبار نشان می‌دهد.
+- **سوییچ نمایش باقیمانده / مصرف‌شده:** امکان تغییر آنی بین درصد باقیمانده و درصد مصرف‌شده.
+- **بروزرسانی خودکار و هوشمند:** بازهٔ بروزرسانی قابل تنظیم (۲ تا ۱۰ دقیقه) و همگام‌سازی لحظه‌ای با ویجت از طریق **App Group** مشترک.
+- **بدون نیاز به وارد کردن دستی API Key:** از لاگین‌ها و CLIهای موجود روی سیستم شما استفاده می‌کند.
+
+### سرویس‌های پشتیبانی‌شده
+
+| سرویس | روش دریافت سهمیه | پنجره‌های نمایشی |
+| :--- | :--- | :--- |
+| **Codex** (`CDX`) | API رسمی OAuth (`~/.codex/auth.json`) با فال‌بک خودکار به لاگ‌های نشست محلی (`~/.codex/sessions/**/rollout-*.jsonl`) | `5h Window`, `Weekly` |
+| **Claude Code** (`CLD`) | اندپوینت OAuth کلاد با خواندن توکن از Keychain (`Claude Code-credentials`) یا `~/.claude/.credentials.json` (همراه با کش هوشمند، مدیریت خطای `429` و تشخیص خودکار پروکسی `proxyguard`) | `5h Window`, `Weekly (All)`, `Weekly (Sonnet)`, `Weekly (Opus)` |
+| **Antigravity** (`AGY`) | اجرای دستور رسمی `agy usage --json` از مسیر `~/.gemini/bin/agy` | `Gemini · 5h`, `Gemini · Weekly`, `Claude/GPT · 5h`, `Claude/GPT · Weekly` |
+
+### نصب (روش پیشنهادی با DMG)
+1. فایل نصبی **`AI-Rate-Limits-1.0.0.dmg`** را از صفحهٔ [Releases](../../releases) دانلود کنید.
+2. فایل `.dmg` را باز کرده و **`RateLimitWidget.app`** را داخل پوشهٔ **`Applications`** بکشید.
+3. اپلیکیشن **`RateLimitWidget`** را از Applications اجرا کنید تا آیکون آن در منوبار مک نمایش داده شود.
+4. اگر مک برای دسترسی به `Claude Code-credentials` در Keychain اجازه خواست، روی **Always Allow** کلیک کنید.
+
+### افزودن ویجت نیتیو به دسکتاپ یا مرکز اعلان
+1. روی فضای خالی دسکتاپ کلیک راست کنید و **Edit Widgets...** را انتخاب کنید (یا از Notification Center روی **Edit Widgets** بزنید).
+2. عبارت **`AI Rate Limits`** را جستجو کنید.
+3. یکی از سایزهای **Small**، **Medium** یا **Large** را روی دسکتاپ یا Notification Center بکشید.
+
+### بیلد از سورس
+پیش‌نیازها:
+- macOS 14.0+ (Sonoma یا جدیدتر)
+- Xcode 15+ (تست‌شده روی Xcode 27.2)
+- ابزار [XcodeGen](https://github.com/yonaskolb/XcodeGen) (`brew install xcodegen`)
+
+```bash
+git clone https://github.com/DrPourya/ai-rate-limits-widget.git
+cd ai-rate-limits-widget
+
+# 1. مقدار DEVELOPMENT_TEAM را در project.yml و appGroupID را در این سه فایل با Team ID خود جایگزین کنید:
+#    - Sources/Shared/SharedQuotaStore.swift
+#    - Config/RateLimitWidget.entitlements
+#    - Config/RateLimitWidgetExtension.entitlements
+
+# 2. ساخت پروژهٔ Xcode
+xcodegen generate
+
+# 3. بیلد نسخهٔ Release همراه با اکستنشن WidgetKit
+xcodebuild -project RateLimitWidget.xcodeproj \
+  -scheme RateLimitWidget \
+  -configuration Release \
+  build
+```
+
+### چرا هم اپ منوبار و هم اکستنشن WidgetKit؟
+ویجت‌های نیتیو مک (`WidgetKit`) داخل Sandbox سخت‌گیرانهٔ macOS اجرا می‌شوند و اجازهٔ اجرای مستقیم CLIهای خارجی (مثل `agy`) یا خواندن فایل‌های نشست در پوشهٔ Home را ندارند. بنابراین اپ سبک منوبار دادهٔ تازه را می‌گیرد، در کانتینر مشترک **App Group** ذخیره می‌کند و بلافاصله با `WidgetCenter.shared.reloadAllTimelines()` ویجت را بروز می‌کند.
+
+### عیب‌یابی
+- **ویجت بلافاصله پس از نصب در Edit Widgets دیده نمی‌شود:**  
+  دستورهای زیر را در ترمینال اجرا کرده و Edit Widgets را دوباره باز کنید:
+  ```bash
+  /System/Library/Frameworks/CoreServices.framework/Versions/Current/Frameworks/LaunchServices.framework/Versions/Current/Support/lsregister -f -R /Applications/RateLimitWidget.app
+  pluginkit -a /Applications/RateLimitWidget.app/Contents/PlugIns/RateLimitWidgetExtension.appex
+  ```
+- **خطای منقضی شدن توکن Claude (`401`):**  
+  یک‌بار دستور `claude` را در ترمینال اجرا کنید تا توکن OAuth تازه‌سازی شود، سپس در منوبار دکمهٔ **Refresh** را بزنید.
+- **هشدار Gatekeeper هنگام باز کردن فایل DMG دانلودشده:**  
+  روی `RateLimitWidget.app` کلیک راست کنید → **Open** را بزنید، یا دستور زیر را اجرا کنید:
+  ```bash
+  xattr -cr /Applications/RateLimitWidget.app
+  ```
 
 ---
 
