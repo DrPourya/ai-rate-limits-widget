@@ -1,0 +1,47 @@
+name: RateLimitWidget
+options:
+  bundleIdPrefix: com.pourya
+  deploymentTarget:
+    macOS: "14.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    DEVELOPMENT_TEAM: FZAC539XC4
+    CODE_SIGN_STYLE: Manual
+    CODE_SIGN_IDENTITY: "Apple Development"
+    ENABLE_HARDENED_RUNTIME: NO
+    MACOSX_DEPLOYMENT_TARGET: "14.0"
+
+targets:
+  RateLimitWidget:
+    type: application
+    platform: macOS
+    sources:
+      - path: Sources/RateLimitWidget
+      - path: Sources/Shared
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.pourya.RateLimitWidget
+        INFOPLIST_FILE: Config/App-Info.plist
+        CODE_SIGN_ENTITLEMENTS: Config/RateLimitWidget.entitlements
+        PRODUCT_NAME: RateLimitWidget
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+    dependencies:
+      - target: RateLimitWidgetExtension
+        embed: true
+
+  RateLimitWidgetExtension:
+    type: app-extension
+    platform: macOS
+    sources:
+      - path: Sources/WidgetExtension
+      - path: Sources/Shared
+      - path: Sources/RateLimitWidget/Models.swift
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.pourya.RateLimitWidget.widget
+        INFOPLIST_FILE: Config/Widget-Info.plist
+        CODE_SIGN_ENTITLEMENTS: Config/RateLimitWidgetExtension.entitlements
+        PRODUCT_NAME: RateLimitWidgetExtension
+        SKIP_INSTALL: YES
+        LD_RUNPATH_SEARCH_PATHS: "$(inherited) @executable_path/../Frameworks @executable_path/../../../../Frameworks"

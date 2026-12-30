@@ -1,0 +1,25 @@
+# Build artifacts
+.build/
+.derivedData/
+build/
+dist/
+*.dmg
+*.app
+*.appex
+*.dSYM
+
+# Xcode user data
+xcuserdata/
+*.xcworkspace/
+*.xcuserdatad/
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Local secrets / caches
+*.credentials.json
+auth.json
+claude_cache.json
