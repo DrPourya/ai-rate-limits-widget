@@ -35,11 +35,11 @@ enum AppLanguage: String, CaseIterable, Identifiable, Codable {
     }
 
     var isRTL: Bool {
-        self == .fa || self == .ar
+        false
     }
 
     var layoutDirection: LayoutDirection {
-        isRTL ? .rightToLeft : .leftToRight
+        .leftToRight
     }
 
     static var systemDefault: AppLanguage {
